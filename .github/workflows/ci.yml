@@ -1,0 +1,48 @@
+# CI for the AI-VRX lab. Runs on every push and pull request.
+# Least privilege: read-only token, pinned major versions, no secrets needed.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      pg:
+        image: postgres:17-alpine@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67
+        env:
+          POSTGRES_PASSWORD: lab-only-admin
+          POSTGRES_DB: aivrx
+        ports: ["55432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+      - name: Start OPA with the lab policy
+        run: |
+          docker run -d --name opa-policy -p 127.0.0.1:8181:8181 -v "$PWD/policy:/policy:ro" \
+            openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d run --server --addr 0.0.0.0:8181 /policy
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8181/health && break; sleep 1; done
+      - name: Policy unit tests (Rego)
+        run: docker run --rm -v "$PWD/policy:/policy:ro" openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d test /policy -v
+      - name: Install
+        run: uv sync --extra bench --dev
+      - name: Lint (ruff, incl. security rules)
+        run: uv run ruff check src tests
+      - name: Static analysis (bandit)
+        run: uv run bandit -q -r src
+      - name: Dependency audit (pip-audit, runtime deps)
+        run: |
+          uv export --no-hashes --no-dev --no-emit-project --format requirements-txt > req.txt
+          uv run pip-audit -r req.txt --no-deps --disable-pip
+      - name: Tests (all invariants, both control arms)
+        run: uv run pytest -q

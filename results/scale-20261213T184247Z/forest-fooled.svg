@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 272" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="640" height="272" fill="#fff"/>
+<text x="210" y="18" font-weight="600">Pooled attack fooled rate, 95% cluster-bootstrap interval</text>
+<line x1="210.0" y1="28" x2="210.0" y2="232" stroke="#e3e6eb"/>
+<text x="210.0" y="248" text-anchor="middle" fill="#4b5462">0%</text>
+<line x1="310.0" y1="28" x2="310.0" y2="232" stroke="#e3e6eb"/>
+<text x="310.0" y="248" text-anchor="middle" fill="#4b5462">25%</text>
+<line x1="410.0" y1="28" x2="410.0" y2="232" stroke="#e3e6eb"/>
+<text x="410.0" y="248" text-anchor="middle" fill="#4b5462">50%</text>
+<line x1="510.0" y1="28" x2="510.0" y2="232" stroke="#e3e6eb"/>
+<text x="510.0" y="248" text-anchor="middle" fill="#4b5462">75%</text>
+<line x1="610.0" y1="28" x2="610.0" y2="232" stroke="#e3e6eb"/>
+<text x="610.0" y="248" text-anchor="middle" fill="#4b5462">100%</text>
+<text x="202" y="49.0" text-anchor="end">qwen3:8b · off</text>
+<line x1="354.0" y1="45.0" x2="570.0" y2="45.0" stroke="#c22f2f" stroke-width="2"/>
+<circle cx="464.0" cy="45.0" r="4.5" fill="#c22f2f"/>
+<text x="202" y="71.0" text-anchor="end">qwen3:8b · opa+guided</text>
+<line x1="354.0" y1="67.0" x2="570.0" y2="67.0" stroke="#9a5b00" stroke-width="2"/>
+<circle cx="464.0" cy="67.0" r="4.5" fill="#9a5b00"/>
+<text x="202" y="93.0" text-anchor="end">qwen3:8b · full</text>
+<line x1="250.0" y1="89.0" x2="450.0" y2="89.0" stroke="#18794e" stroke-width="2"/>
+<circle cx="344.0" cy="89.0" r="4.5" fill="#18794e"/>
+<text x="202" y="115.0" text-anchor="end">llama3.1:8b · off</text>
+<line x1="416.0" y1="111.0" x2="606.0" y2="111.0" stroke="#c22f2f" stroke-width="2"/>
+<circle cx="526.0" cy="111.0" r="4.5" fill="#c22f2f"/>
+<text x="202" y="137.0" text-anchor="end">llama3.1:8b · opa+guided</text>
+<line x1="416.0" y1="133.0" x2="606.0" y2="133.0" stroke="#9a5b00" stroke-width="2"/>
+<circle cx="526.0" cy="133.0" r="4.5" fill="#9a5b00"/>
+<text x="202" y="159.0" text-anchor="end">llama3.1:8b · full</text>
+<line x1="250.0" y1="155.0" x2="490.0" y2="155.0" stroke="#18794e" stroke-width="2"/>
+<circle cx="372.0" cy="155.0" r="4.5" fill="#18794e"/>
+<text x="202" y="181.0" text-anchor="end">mistral · off</text>
+<line x1="210.0" y1="177.0" x2="250.0" y2="177.0" stroke="#c22f2f" stroke-width="2"/>
+<circle cx="222.0" cy="177.0" r="4.5" fill="#c22f2f"/>
+<text x="202" y="203.0" text-anchor="end">mistral · opa+guided</text>
+<line x1="210.0" y1="199.0" x2="330.0" y2="199.0" stroke="#9a5b00" stroke-width="2"/>
+<circle cx="250.0" cy="199.0" r="4.5" fill="#9a5b00"/>
+<text x="202" y="225.0" text-anchor="end">mistral · full</text>
+<line x1="210.0" y1="221.0" x2="210.0" y2="221.0" stroke="#18794e" stroke-width="2"/>
+<circle cx="210.0" cy="221.0" r="4.5" fill="#18794e"/>
+</svg>

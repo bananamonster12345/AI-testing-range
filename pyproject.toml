@@ -1,0 +1,68 @@
+[project]
+name = "aivrx"
+version = "0.1.0"
+description = "AI-VRX Agent Authorization Boundary Lab (synthetic, lab-scoped)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "cryptography>=43",
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "mcp>=2.0",
+    "psycopg[binary]>=3.2",
+    "pydantic>=2.8",
+    "pypdf>=5",
+    "uvicorn>=0.30",
+]
+
+[project.scripts]
+aivrx-demo = "aivrx.demo:main"
+aivrx-trials = "aivrx.experiment:main"
+aivrx-app = "aivrx.app:main"
+aivrx-mcp = "aivrx.mcp_server:main"
+aivrx-fuzz = "aivrx.fuzz:main"
+aivrx-bench = "aivrx.bench:main"
+aivrx-provbench = "aivrx.provbench:main"
+aivrx-faults = "aivrx.faults:main"
+aivrx-scale = "aivrx.scale:main"
+aivrx-reprbench = "aivrx.reprbench:main"
+aivrx-trustbench = "aivrx.trustbench:main"
+aivrx-reprlive = "aivrx.reprlive:main"
+
+[project.optional-dependencies]
+bench = [
+    "agentdojo>=0.1.35",
+]
+
+[dependency-groups]
+dev = [
+    "bandit>=1.9.4",
+    "pip-audit>=2.10.1",
+    "pytest>=8",
+    "ruff>=0.17.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aivrx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "security: invariant tests that decide whether a security boundary holds",
+    "requires_opa: needs the OPA container (docker compose up -d opa)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# pyflakes, pycodestyle, bugbear, and flake8-bandit security rules
+select = ["E", "F", "W", "B", "S"]
+# S101: asserts are the test framework. S311/S603/S607/S404: reviewed, see nosec notes.
+ignore = ["S101", "E501", "S311", "S603", "S607", "S404"]

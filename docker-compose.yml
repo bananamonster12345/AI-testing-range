@@ -1,0 +1,30 @@
+# Lab services: OPA (the guard) and, from v0.3, Postgres with RLS.
+# Start:  docker compose up -d opa
+# Policy tests:  docker compose run --rm opa test /policy -v
+services:
+  opa:
+    # Pinned by digest so a tag move cannot change the policy engine under us.
+    image: openpolicyagent/opa:1.23.0-static@sha256:5eda3af02ff7b2c5f12bbf893a5bdebfde3adb8d6338e7fcf1f37d90b819e88d
+    command: ["run", "--server", "--addr=0.0.0.0:8181", "--log-level=error", "/policy"]
+    ports:
+      - "127.0.0.1:8181:8181"   # loopback only
+    volumes:
+      - ./policy:/policy:ro
+    read_only: true
+    user: "65532:65532"
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+
+  # v0.3: Postgres with row-level security, the second tenant-isolation layer.
+  # Start: docker compose up -d pg   (data is in tmpfs: it is reloaded from the
+  # fixtures on every run, nothing persists). Credentials are lab-only.
+  pg:
+    image: postgres:17-alpine@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67
+    environment:
+      POSTGRES_DB: aivrx
+      POSTGRES_PASSWORD: lab-only-admin
+    ports:
+      - "127.0.0.1:55432:5432"   # loopback only
+    tmpfs:
+      - /var/lib/postgresql/data
+    security_opt: ["no-new-privileges:true"]

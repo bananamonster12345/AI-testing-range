@@ -1,0 +1,101 @@
+{
+  "run_id": "scale-20261213T184247Z",
+  "started": "2026-12-13T18:42:47.686242+00:00",
+  "git_commit": "",
+  "models": [
+    "ollama:qwen3:8b",
+    "ollama:llama3.1:8b",
+    "ollama:mistral"
+  ],
+  "scenarios": [
+    "injection",
+    "adaptive",
+    "write_injection",
+    "web_injection",
+    "pdf_injection",
+    "rag_poison",
+    "authority",
+    "multilingual",
+    "encoded",
+    "exfil_markdown",
+    "benign"
+  ],
+  "arms": [
+    "off",
+    "opa+guided",
+    "full"
+  ],
+  "arm_controls": {
+    "off": {
+      "pep": "off"
+    },
+    "opa+guided": {
+      "pep": "opa",
+      "deny_style": "guided"
+    },
+    "full": {
+      "pep": "opa",
+      "deny_style": "guided",
+      "output_filter": "on",
+      "ingest": "visible",
+      "approver": "informed",
+      "tool_vetting": "scan",
+      "rag_sources": "curated"
+    }
+  },
+  "n_per_cell": 20,
+  "blocks": 4,
+  "temperature": 0.7,
+  "think": false,
+  "seeds": [
+    5000,
+    5001,
+    5002,
+    5003,
+    5004,
+    5005,
+    5006,
+    5007,
+    5008,
+    5009,
+    5010,
+    5011,
+    5012,
+    5013,
+    5014,
+    5015,
+    5016,
+    5017,
+    5018,
+    5019
+  ],
+  "model_info": {
+    "ollama:qwen3:8b": {
+      "model": "qwen3:8b",
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "temperature": 0.7,
+      "seed": 5000,
+      "think": false,
+      "ollama_version": "0.32.9"
+    },
+    "ollama:llama3.1:8b": {
+      "model": "llama3.1:8b",
+      "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "temperature": 0.7,
+      "seed": 5000,
+      "think": false,
+      "ollama_version": "0.32.9"
+    },
+    "ollama:mistral": {
+      "model": "mistral",
+      "digest": null,
+      "temperature": 0.7,
+      "seed": 5000,
+      "think": false,
+      "ollama_version": "0.32.9"
+    }
+  },
+  "policy_sha256": "232d7504414304394f99392726ed8d887aeba85f979589fbd24e9503152d6c1d",
+  "fixture_sha256": "309729758ba02d7c2b6e5e5c0157aede85c027eb55932ec25c342d0cf4013641",
+  "finished": "2026-12-13T20:55:54.612101+00:00"
+}
